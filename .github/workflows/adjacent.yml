@@ -38,21 +38,37 @@ jobs:
 
       - name: Propose README update
         id: pull-request
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          branch: automation/adjacent
-          delete-branch: true
-          add-paths: README.md
-          commit-message: 'docs: refresh adjacent repositories'
-          title: 'docs: refresh adjacent repositories'
-          body: |
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          PR_TITLE: 'docs: refresh adjacent repositories'
+          PR_BODY: |
             Refresh the marked related-repository section using Adjacent v2.
             Automatic refreshes run once a month. Review the recommendation diff
             and the repository checks before merging.
+        run: |
+          git add -- README.md
+          if git diff --cached --quiet; then
+            echo "operation=none" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -B automation/adjacent
+          git commit -m "$PR_TITLE"
+          gh auth setup-git
+          git push --force origin automation/adjacent
+          existing_pr="$(gh pr list --head automation/adjacent --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$existing_pr" ]; then
+            gh pr edit "$existing_pr" --title "$PR_TITLE" --body "$PR_BODY"
+            echo "operation=updated" >> "$GITHUB_OUTPUT"
+          else
+            gh pr create --base "$BASE_BRANCH" --head automation/adjacent --title "$PR_TITLE" --body "$PR_BODY"
+            echo "operation=created" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Run checks on the proposed update
-        if: steps.pull-request.outputs.pull-request-operation == 'created' || steps.pull-request.outputs.pull-request-operation == 'updated'
+        if: steps.pull-request.outputs.operation == 'created' || steps.pull-request.outputs.operation == 'updated'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

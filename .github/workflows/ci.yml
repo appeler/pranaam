@@ -30,25 +30,72 @@ jobs:
     outputs:
       code: ${{ github.event_name == 'schedule' || inputs.force || steps.filter.outputs.code == 'true' }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: github.event_name != 'schedule' && !inputs.force && github.event_name != 'pull_request'
-        with:
-          persist-credentials: false
-      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+      - name: Detect non-doc changes
         if: github.event_name != 'schedule' && !inputs.force
         id: filter
-        with:
-          predicate-quantifier: every
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+
           # Docs builds and doctests live in docs.yml. Keep executable docs,
           # configuration, and unknown file types in the full CI suite.
-          filters: |
-            code:
-              - '**'
-              - '!*.md'
-              - '!docs/**/*.md'
-              - '!docs/**/*.rst'
-              - '!docs/_static/**'
-              - '!scripts/**/README.md'
+          DOC_PATTERNS = (
+              re.compile(r"^[^/]+\.md$"),
+              re.compile(r"^docs/.*\.md$"),
+              re.compile(r"^docs/.*\.rst$"),
+              re.compile(r"^docs/_static/"),
+              re.compile(r"^scripts/(.+/)?README\.md$"),
+          )
+
+          def write_out(val: str) -> None:
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+                  fh.write(f"code={val}\n")
+
+          event = os.environ["EVENT_NAME"]
+          repo = os.environ["REPO"]
+          files: list[str] = []
+
+          if event == "pull_request":
+              pr = os.environ["PR_NUMBER"]
+              out = subprocess.check_output(
+                  ["gh", "api", "--paginate", f"repos/{repo}/pulls/{pr}/files", "--jq", ".[].filename"],
+                  text=True,
+              )
+              files = [line for line in out.splitlines() if line]
+          elif event == "push":
+              before = os.environ["BEFORE_SHA"]
+              after = os.environ["AFTER_SHA"]
+              if not before or set(before) == {"0"}:
+                  write_out("true")
+                  raise SystemExit(0)
+              raw = subprocess.check_output(
+                  ["gh", "api", f"repos/{repo}/compare/{before}...{after}"],
+                  text=True,
+              )
+              data = json.loads(raw)
+              changed = data.get("files", [])
+              # GitHub compare API caps files at 300; fail safe to running full CI.
+              if len(changed) >= 300:
+                  write_out("true")
+                  raise SystemExit(0)
+              files = [f["filename"] for f in changed]
+          else:
+              write_out("true")
+              raise SystemExit(0)
+
+          code_changed = any(not any(p.match(f) for p in DOC_PATTERNS) for f in files)
+          write_out("true" if code_changed else "false")
+          PY
 
   checks:
     needs: changes
