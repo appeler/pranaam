@@ -1,4 +1,4 @@
-# Pranaam
+# pranaam: how closely a name follows patterns of Muslim names, as a calibrated probability
 
 [![CI](https://github.com/appeler/pranaam/actions/workflows/ci.yml/badge.svg)](https://github.com/appeler/pranaam/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/pranaam.svg)](https://pypi.org/project/pranaam/)
