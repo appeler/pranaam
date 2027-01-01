@@ -281,9 +281,9 @@ requirements above describe the supported scope of the model.
 
 ## 🔗 Adjacent Repositories
 
-- [appeler/naampy](https://github.com/appeler/naampy) — Infer Sociodemographic Characteristics from Names Using Indian Electoral Rolls
-- [appeler/ethnicolr](https://github.com/appeler/ethnicolr) — Canonical package for name-based race and ethnicity estimates using Census, voter-file, and Wikipedia/Wikidata models.
-- [appeler/instate](https://github.com/appeler/instate) — instate: predict the state of residence from last name using the indian electoral rolls
+- [appeler/naampy](https://github.com/appeler/naampy) — Estimate gender patterns in Indian first names from electoral rolls, with calibrated scores for aggregate research
+- [appeler/ethnicolr](https://github.com/appeler/ethnicolr) — Estimate race and ethnicity patterns associated with names in Python, using Census, voter-file and Wikipedia models
+- [appeler/instate](https://github.com/appeler/instate) — Estimate the Indian state and language composition associated with a surname, from electoral rolls
 
 _Powered by [Adjacent](https://github.com/gojiplus/adjacent)_
 
