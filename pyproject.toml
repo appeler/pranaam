@@ -24,23 +24,23 @@ classifiers = [
 ]
 keywords = ["name-pattern", "calibration", "aggregate-research", "hindi", "english", "machine-learning", "deep-learning", "nlp", "name-classification", "pytorch", "hugging-face"]
 dependencies = [
-  "huggingface-hub>=2.7.0",
+  "huggingface-hub>=2.8.0",
   "numpy>=2.3.2",
   "pandas>=2.3.3",
   "rich>=13.0.0",
   "safetensors>=0.5",
-  "torch>=2.9.0",
+  "torch>=2.16.0",
 ]
 [project.optional-dependencies]
 streamlit = [
-    "streamlit>=1.41.0",
+    "streamlit>=1.69.0",
 ]
 
 [dependency-groups]
 dev = [
-    "ruff>=0.17.7",
+    "ruff>=0.17.8",
     "pyright>=1.1.390",
-    "pydoclint>=0.5",
+    "pydoclint>=0.12.1",
     "pre-commit>=4",
     "deptry>=0.24",
     "pandas-stubs>=2.0",
@@ -50,7 +50,7 @@ test = [
     "pytest>=8",
     "pytest-cov>=6",
     "pytest-xdist>=3.9.0",
-    "streamlit>=1.20",
+    "streamlit>=1.69.0",
 ]
 docs = [
     "sphinx>=8",
