@@ -1,11 +1,8 @@
 """Shared access to versioned model artifacts."""
 
-from typing import TYPE_CHECKING
+from pathlib import Path  # noqa: TC003 - runtime annotation inspection
 
 from .utils import download_model_file
-
-if TYPE_CHECKING:
-    from pathlib import Path
 
 
 class Base:

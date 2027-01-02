@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.10.0] - 2027-01-02
+
+- Require Python 3.14 or later. Users of earlier Python versions can stay on 0.9.0.
+- Require torch 2.16, NumPy 2.3.2, pandas 2.3.3 and huggingface-hub 2.8 or later. The `streamlit` extra requires Streamlit 1.69 or later.
+
 * Document what the models actually support. Measured on the English model,
   Hindu full names score a median of 0.003, surnames alone 0.028, and given
   names alone 0.130, with `Rahul` at 0.722 and `Amit` at 0.485. Bare given
