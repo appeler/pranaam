@@ -1,6 +1,6 @@
 # Installation
 
-Pranaam supports Python 3.11 and newer. Install the published package in a
+Pranaam supports Python 3.14 and newer. Install the published package in a
 virtual environment:
 
 ```bash

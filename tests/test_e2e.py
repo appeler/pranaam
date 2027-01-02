@@ -3,13 +3,16 @@ End-to-end integration tests with real models and predictions.
 These tests actually download models and run real predictions.
 """
 
-from collections.abc import Generator
+from typing import TYPE_CHECKING
 
 import pandas as pd
 import pytest
 
 import pranaam
 from pranaam.naam import Naam
+
+if TYPE_CHECKING:
+    from collections.abc import Generator
 
 # The contract block plus Pranaam's target-specific columns. Asserted as a
 # subset so adding provenance does not break every end-to-end test.

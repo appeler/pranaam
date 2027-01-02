@@ -218,7 +218,7 @@ def _reference_prior(document: dict[str, object]) -> float | None:
     try:
         positives = int(calibrated["true_positive"]) + int(calibrated["false_negative"])
         rows = int(calibrated["rows"])
-    except (KeyError, TypeError, ValueError):
+    except KeyError, TypeError, ValueError:
         return None
     if rows <= 0 or not 0 < positives < rows:
         return None

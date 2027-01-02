@@ -37,7 +37,7 @@ embeddings, so accepting a full name did not preserve word order.
 pip install pranaam
 ```
 
-Python 3.11 or newer is required. The first estimate downloads small,
+Python 3.14 or newer is required. The first estimate downloads small,
 checksum-verified `safetensors` artifacts from an immutable revision of
 [`gojiberries/pranaam`](https://huggingface.co/gojiberries/pranaam).
 
