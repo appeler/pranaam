@@ -11,6 +11,8 @@ requires-python = ">=3.14"
 license = "MIT"
 license-files = ["LICENSE"]
 classifiers = [
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Developers",
   "Intended Audience :: Science/Research",
@@ -192,7 +194,7 @@ module-name = "pranaam"
 module-root = ""
 source-include = [
     "CHANGELOG.md",
-    "Citation.cff",
+    "CITATION.cff",
     "Makefile",
     "docs/**",
     "model_training/**",
