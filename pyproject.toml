@@ -60,7 +60,7 @@ docs = [
     "sphinx-copybutton",
 ]
 train = [
-    "pyarrow>=18,<27",
+    "pyarrow>=27.0.0,<28",
 ]
 
 [project.urls]
