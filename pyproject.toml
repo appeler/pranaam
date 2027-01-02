@@ -7,7 +7,7 @@ name = "pranaam"
 version = "0.9.0"
 description = "Calibrated probability that an English- or Hindi-script name follows patterns of Muslim names, for aggregate research"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 license = "MIT"
 license-files = ["LICENSE"]
 classifiers = [
@@ -25,11 +25,11 @@ classifiers = [
 keywords = ["name-pattern", "calibration", "aggregate-research", "hindi", "english", "machine-learning", "deep-learning", "nlp", "name-classification", "pytorch", "hugging-face"]
 dependencies = [
   "huggingface-hub>=2.7.0",
-  "numpy>=2.1.0",
-  "pandas>=2.2.3",
+  "numpy>=2.3.2",
+  "pandas>=2.3.3",
   "rich>=13.0.0",
   "safetensors>=0.5",
-  "torch>=2.7",
+  "torch>=2.9.0",
 ]
 [project.optional-dependencies]
 streamlit = [
@@ -114,7 +114,7 @@ exclude_lines = [
 
 [tool.ruff]
 line-length = 88
-target-version = "py313"
+target-version = "py314"
 exclude = [
     "model_training/",
     "scripts/",

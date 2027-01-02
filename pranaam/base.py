@@ -1,8 +1,11 @@
 """Shared access to versioned model artifacts."""
 
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 from .utils import download_model_file
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 class Base:

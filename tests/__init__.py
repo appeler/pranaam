@@ -1,8 +1,10 @@
 import sys
-from collections.abc import Callable, Generator
 from contextlib import contextmanager
 from io import StringIO
-from typing import Any
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Generator
 
 
 @contextmanager
